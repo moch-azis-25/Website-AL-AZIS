@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Pribadi - MUHAMMAD ABDUL MALIK AL AZIS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Login Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+        .login-header h2 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Main Website Styles */
+        .main-container {
+            display: none;
+            background: #f8fafc;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #e53e3e 0%, #fd5e53 100%);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 20px 80px;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 24px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .hero .description {
+            font-size: 18px;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            color: #2d3748;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: #718096;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        .card .date {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* Skills */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .skill-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .skill-percentage {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 2s ease;
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: white;
+        }
+
+        .contact-item h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .contact-item p {
+            color: #718096;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* Application Letter */
+        .application-letter {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .letter-content {
+            line-height: 1.8;
+            color: #4a5568;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero .subtitle {
+                font-size: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: #4a5568;
+                cursor: pointer;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box animate-fade-in">
+            <div class="login-header">
+                <h2>Selamat Datang</h2>
+                <p>Silakan masuk untuk mengakses portfolio saya</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
+                <div id="errorMessage" class="error-message">
+                    Email atau password salah!
+                </div>
+            </form>
+            <div style="margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 8px; font-size: 14px; color: #2d3748;">
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website -->
+    <div id="mainContainer" class="main-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="logo">MUHAMMAD ABDUL MALIK AL AZIS</div>
+                <ul class="nav-links">
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#tentang">Tentang</a></li>
+                    <li><a href="#pendidikan">Pendidikan</a></li>
+                    <li><a href="#pengalaman">Pengalaman</a></li>
+                    <li><a href="#keahlian">Keahlian</a></li>
+                    <li><a href="#lamaran">Lamaran</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Keluar
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="beranda" class="hero">
+            <div class="hero-content">
+                <div class="profile-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/57559b8a-7df7-4fe7-85ea-d6811fc5cb37.png" alt="Professional headshot of Ahmad Rifaldi wearing a dark blue business suit with a confident smile against a neutral background" />
+                </div>
+                <h1>MUHAMMAD ABDUL MALIK AL AZIS</h1>
+                <p class="subtitle">MAHASISWA SEMESTER 3 DI POLITEKNIK NEGERI JEMBER</p>
+                <p class="description">
+                    Seorang engineering muda yang berdedikasi dengan pengalaman dalam pengembangan web dan desain mesin antarmuka pengguna. 
+                    Passionate dalam menciptakan solusi teknologi yang inovatif dan user-friendly.
+                </p>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="tentang" class="section">
+            <div class="section-header">
+                <h2>Tentang Saya</h2>
+                <p>Mengenal lebih dekat pribadi dan profesional saya</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Profil Pribadi</h3>
+                    <p>Nama lengkap saya MUHAMMAAD ABDUL MALIK AL AZIS, lahir di Jember pada 18 APRIL 2006. Saya adalah seorang yang antusias dalam teknologi terutama manufaktur, desain mesin CAD/CAM yang selalu berkembang untuk belajar hal-hal baru, dan memiliki kemampuan bekerja dalam tim maupun individu.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Visi & Misi</h3>
+                    <p>Visi saya adalah menjadi seorang engineer yang dapat memberikan dampak positif melalui inovasi digital. Misi saya adalah terus mengembangkan kemampuan teknis dan berkontribusi dalam proyek-proyek yang meaningful.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Passion & Hobi</h3>
+                    <p>Saya passionate dalam pengembangan teknologi web, manufaktur, dan desain mesin berbasis CAD/CAM. Di waktu luang, saya senang bermain roblox, scroll tik tok, dan mempelajari teknologi terbaru seperti website ini.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="pendidikan" class="section">
+            <div class="section-header">
+                <h2>Pendidikan</h2>
+                <p>Perjalanan akademis yang membentuk foundation knowledge saya</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="date">2024 - sekarang</div>
+                    <h3>D4 TEKNIK MESIN</h3>
+                    <p><strong>Politknik Negeri Jember (POLIJE)</strong><br>
+                    IPK: 3.75/4.00<br>
+                    Fokus studi: Termodinamika, Elemen Mesin, Maintenance Machine, Desain Solidworks, Desain AutoCAD<br>
+                    Thesis: "BELUM MENGRJAKAN SKRIPSI MASIH SEMESTER 3"</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-school"></i>
+                    </div>
+                    <div class="date">2021 - 2024</div>
+                    <h3>SMA NEGERI JENGGAWAH</h3>
+                    <p><strong>Jurusan IPA</strong><br>
+                    Nilai UN: 88.93<br>
+                    Aktif 1,5 tahun dalam Ekstrakulikuler paskibraka SMAN JNGGAWAH <br>
+                    Tidak pernah mengikuti lomba semasa SMA (tolol bett yak ga pernah ikut lomba hehe)</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="date">2024 - Sekarang</div>
+                    <h3>Sertifikasi Profesional</h3>
+                    <p><strong>Berbagai Platform</strong><br>
+                    • Sertifikat CAD (Computer-Aided Design) (2024)<br>
+                    • Sertifikat Manufaktur dan Proses Produksi (2024)<br>
+                    • Sertifikat Keamanan dan Kesehatan Kerja (K3) (2025)<br>
+                    • Sertifikat Teknologi Material (2025)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="pengalaman" class="section">
+            <div class="section-header">
+                <h2>Pengalaman Kerja</h2>
+                <p>Perjalanan profesional dan kontribusi di berbagai perusahaan</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="date">April 2024 - 2026</div>
+                    <h3>Insinyur Proses Manufaktur</h3>
+                    <p><strong>PT Astra International Tbk</strong><br>
+                    • Memimpin tim dan mengawasi proses produksi dan memastikan efisiensi serta kualitas produk.<br>
+                    • Mengoptimalkan penerapkan teknik pemesinan dan perakitan untuk meningkatkan produktivitas hingga 20%.<br>
+                    • Mengembangkan prosedur pengendalian kualitas untuk meminimalkan cacat produk.<br>
+                    • Mengawasi sitem keselamatan kesehatan kerja</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="date">Maret 2026 - Desember 2029</div>
+                    <h3>Insinyur Desain Mekanik</h3>
+                    <p><strong>PT Teknologi Maju</strong><br>
+                    • Mengembangkan dan merancang komponen mekanik untuk produk baru menggunakan perangkat lunak CAD (SolidWorks).<br>
+                    • Berkolaborasi dengan tim lintas fungsi untuk memastikan desain memenuhi spesifikasi teknis dan kebutuhan pelanggan.<br>
+                    • Mengawasi sistem kerja desain<br>
+                    • Melakukan analisis kekuatan dan pengujian prototipe untuk memastikan keandalan produk.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="date">Januari 2030 - Purna tugas</div>
+                    <h3>Insinyur Desain Mekanik</h3>
+                    <p><strong> PT INKA (Industri Kereta Api)</strong><br>
+                    • Mengembangkan dan merancang komponen mekanik untuk kereta api, termasuk sistem penggerak, rangka, dan sistem rem menggunakan perangkat lunak CAD (SolidWorks).<br>
+                    • Berkolaborasi dengan tim lintas fungsi, termasuk tim elektrikal dan sistem kontrol, untuk memastikan integrasi yang baik antara komponen mekanik dan sistem lainnya.<br>
+                    • Melakukan analisis kekuatan dan pengujian prototipe untuk memastikan keandalan dan keselamatan produk sesuai dengan standar industri.<br>
+                    • Mengawasi proses produksi dan memberikan dukungan teknis selama tahap perakitan untuk memastikan kualitas produk akhir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="keahlian" class="section">
+            <div class="section-header">
+                <h2>Keahlian Teknis</h2>
+                <p>Kemampuan teknis dan tools yang saya kuasai</p>
+            </div>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">SolidWorks</span>
+                        <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">AutoCAD</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Inventor</span>
+                        <span class="skill-percentage">80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="80%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Ansys</span>
+                        <span class="skill-percentage">65%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="65%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Fusion A360</span>
+                        <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85%"></div>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">VS CODE</span>
+                        <span class="skill-percentage">40%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="40%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Letter Section -->
+        <section id="lamaran" class="section">
+            <div class="section-header">
+                <h2>Surat Lamaran Kerja</h2>
+                <p>Permohonan bergabung dengan perusahaan PT yang terhormat</p>
+            </div>
+            <div class="application-letter">
+                <div class="letter-header">
+                    <h3>SURAT LAMARAN PEKERJAAN</h3>
+                    <p>Jember, 16 Agustus 2025</p>
+                </div>
+                <div class="letter-content">
+                    <p>Kepada Yth.<br>
+                    Bapak/Ibu HRD Manager<br>
+                   PT INKA (Industri Kereta Api)<br>
+                    Madiun</p>
+
+                    <p>Dengan hormat,</p>
+
+                    <p>Saya yang bertanda tangan di bawah ini:</p>
+                    <p style="margin-left: 20px;">
+                        Nama: Muhammad Abdul Malik Al Azis<br>
+                        Tempat/Tanggal Lahir: Jember, 18 April 2006<br>
+                        Pendidikan: D4 Teknik Mesin<br>
+                        Alamat: Jl. Kotta Blater nomer 54 Dusun tirtoasri RT001/RW028 Desa Andongsari Kecamatan Ambulu, JEMBER<br>
+                        No. HP: +62 822-3281-8642<br>
+                        Email: mochazis006@gmail.com
+                    </p>
+
+                    <p>Dengan ini mengajukan permohonan untuk dapat bergabung dengan PT PT INKA (Industri Kereta Api) sebagai <strong>Insinyur Desain Mekanik</strong> sesuai dengan informasi lowongan yang saya terima.</p>
+
+                    <p>Saya memiliki pengalaman lebih dari 4 tahun di bidang pengembangan aplikasi dsain manufaktur dan produksi, dengan keahlian utama dalam SolidWorks, AutoCAD, Inventor dan teknologi modern lainnya. Selama berkarir, saya telah terlibat dalam berbagai proyek besar dan berhasil meningkatkan performa dsain dan produksi hingga 20%.</p>
+
+                    <p>Saya yakin dengan pengalaman, dedikasi, dan semangat belajar yang tinggi, saya dapat memberikan kontribusi yang berarti bagi kemajuan perusahaan. Saya siap bekerja dalam tim, menghadapi tantangan baru, dan terus mengembangkan kemampuan sesuai dengan kebutuhan perusahaan.</p>
+
+                    <p>Sebagai bahan pertimbangan, saya lampirkan:</p>
+                    <p style="margin-left: 20px;">
+                        1. Curriculum Vitae (CV)<br>
+                        2. Fotocopy Ijazah S1 dan Transkrip Nilai<br>
+                        3. Fotocopy Sertifikat Pelatihan/Kursus<br>
+                        4. Portfolio Proyek<br>
+                        5. Pas Foto 4x6 (2 lembar)
+                    </p>
+
+                    <p>Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Besar harapan saya untuk dapat diberikan kesempatan interview guna menjelaskan lebih detail mengenai kompetensi yang saya miliki.</p>
+
+                    <p>Atas perhatian dan kesempatan yang diberikan, saya ucapkan terima kasih.</p>
+
+                    <div class="signature">
+                        <p>Hormat saya,</p>
+                        <br><br>
+                        <p><strong>Muhammad Abdul Malik Al Azis</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="kontak" class="section">
+            <div class="section-header">
+                <h2>Hubungi Saya</h2>
+                <p>Mari terhubung dan berdiskusi tentang peluang kerjasama</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:mochazis006@gmail.com">mochazis006@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Telepon</h3>
+                    <p><a href="tel:+6281234567890">+62 822-3281-8642</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://linkedin.com/in/muhammad-al-azis" target="_blank">muhammad-al-azis</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-github"></i>
+                    </div>
+                    <h3>GitHub</h3>
+                    <p><a href="https://github.com/muhammad-al-azis" target="_blank">muhammad-al-azis</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Lokasi</h3>
+                    <p>Jember, Jawa Timur<br>Indonesia</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p><a href="https://wa.me/qr/6MMBFUHABQ7NI1 " target="_blank">+62 812-3193-8062</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2025 Muhammad Abdul Malik Al Azis. All rights reserved. | Designed with passion and dedication</p>
+        </footer>
+    </div>
+
+    <script>
+        // Login functionality
+        const loginForm = document.getElementById('loginForm');
+        const loginPage = document.getElementById('loginPage');
+        const mainContainer = document.getElementById('mainContainer');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Demo credentials
+        const validCredentials = {
+            email: 'mochazis006@gmail.com',
+            password: 'tirtoasri006'
+        };
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email === validCredentials.email && password === validCredentials.password) {
+                loginPage.style.display = 'none';
+                mainContainer.style.display = 'block';
+                
+                // Initialize animations and skills
+                setTimeout(() => {
+                    initializeSkillBars();
+                    addScrollAnimations();
+                }, 100);
+            } else {
+                errorMessage.style.display = 'block';
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Logout functionality
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin keluar?')) {
+                mainContainer.style.display = 'none';
+                loginPage.style.display = 'flex';
+                
+                // Reset form
+                loginForm.reset();
+                errorMessage.style.display = 'none';
+            }
+        }
+
+        // Initialize skill bars animation
+        function initializeSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            skillBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        const offsetTop = targetSection.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Add scroll animations
+        function addScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fade-in');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and sections
+            const elementsToAnimate = document.querySelectorAll('.card, .skill-item, .contact-item');
+            elementsToAnimate.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Active navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= sectionTop && 
+                    window.pageYOffset < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Dynamic typing effect for hero subtitle (optional enhancement)
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect after login (optional)
+        function initializeTypingEffect() {
+            const subtitle = document.querySelector('.hero .subtitle');
+            if (subtitle) {
+                const originalText = subtitle.textContent;
+                typeWriter(subtitle, originalText, 80);
+            }
+        }
+
+        // Contact form validation and submission (if needed)
+        function validateContactForm(formData) {
+            const email = formData.get('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            return emailRegex.test(email);
+        }
+
+        // Print functionality for application letter
+        function printApplicationLetter() {
+            const applicationContent = document.querySelector('.application-letter').innerHTML;
+            const printWindow = window.open('', '_blank');
+            
+            printWindow.document.write(`
+                <html>
+                    <head>
+                        <title>Surat Lamaran - muhammad abdul malik al azis</title>
+                        <style>
+                            body { font-family: 'Times New Roman', serif; line-height: 1.6; margin: 40px; }
+                            .letter-header { text-align: center; margin-bottom: 30px; }
+                            .letter-content { text-align: justify; }
+                            .signature { text-align: right; margin-top: 40px; }
+                        </style>
+                    </head>
+                    <body>
+                        ${applicationContent}
+                    </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            printWindow.print();
+        }
+    </script>
+</body>
+</html>
+
+
